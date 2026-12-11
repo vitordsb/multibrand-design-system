@@ -1,0 +1,29 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introdução" />
+
+# Design system multimarca
+
+Um código, várias marcas. Cada marca define os mesmos **tokens semânticos** (fundo, texto, primária, perigo...)
+para o modo claro e o escuro. Os componentes só usam variáveis CSS, nunca cor crua.
+
+Trocar de marca é trocar um atributo:
+
+```tsx
+<ThemeProvider brand="terra" mode="dark">
+  <App />
+</ThemeProvider>
+```
+
+Use a barra de ferramentas do Storybook (**Marca** e **Modo**) para ver cada componente em todos os temas,
+ou abra **Fundamentos / Multimarca** para ver a mesma tela nos quatro de uma vez.
+
+## O que é garantido por teste
+
+- Todo par de cor prometido passa no contraste WCAG (4.5:1 para texto, 3:1 para interface), nas duas marcas e nos dois modos.
+- Toda marca define todos os tokens. Esquecer um quebra o teste.
+- Uma tela completa passa no axe-core sem violações, em cada marca.
+
+## Decisões
+
+As decisões de arquitetura estão em `docs/adr/` no repositório.
