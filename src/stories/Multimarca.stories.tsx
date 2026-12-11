@@ -19,6 +19,7 @@ type Story = StoryObj<typeof meta>;
 function TelaDeExemplo() {
   return (
     <Card
+      as="article"
       title="Assinatura"
       footer={
         <>
